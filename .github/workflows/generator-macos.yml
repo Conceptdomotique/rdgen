@@ -750,7 +750,7 @@ jobs:
 
       - name: Create DMG
         run: |
-          cd /Users/runner/work/${{ github.event.repository.name }}/${{ github.event.repository.name }}/flutter/build/macos/Build/Products/Release
+          cd "$GITHUB_WORKSPACE/flutter/build/macos/Build/Products/Release"
           # Print directory contents for debugging
           echo "Directory contents:"
           ls -la
@@ -764,7 +764,9 @@ jobs:
             exit 1
           fi
           echo "Creating DMG for ${{ env.appname }}.app"
+          rm -f "${{ env.appname }}-${{ matrix.job.arch }}.dmg"
           create-dmg \
+            --skip-jenkins \
             --volname "${{ env.appname }}" \
             --window-pos 200 120 \
             --window-size 800 400 \
